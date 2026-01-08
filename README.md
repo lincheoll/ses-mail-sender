@@ -9,7 +9,7 @@ A single-execution web application for sending emails to users via AWS SES.
 - **Framework**: Next.js 14 (App Router)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
-- **Mail**: AWS SES (@aws-sdk/client-ses)
+- **Mail**: AWS SES (@aws-sdk/client-sesv2)
 - **CSV**: papaparse
 - **Template**: EJS
 

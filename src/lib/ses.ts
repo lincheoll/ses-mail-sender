@@ -1,21 +1,22 @@
-import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
+import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
+import nodemailer from "nodemailer";
 
-let sesClient: SESClient | null = null;
+let transporter: nodemailer.Transporter | null = null;
 
-/**
- * Gets or creates the SES client (lazy initialization)
- */
-function getClient(): SESClient {
-  if (!sesClient) {
-    sesClient = new SESClient({
+function getTransporter(): nodemailer.Transporter {
+  if (!transporter) {
+    const sesClient = new SESv2Client({
       region: process.env.AWS_REGION || "ap-northeast-2",
       credentials: {
         accessKeyId: process.env.AWS_ACCESS_KEY_ID || "",
         secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || "",
       },
     });
+    transporter = nodemailer.createTransport({
+      SES: { sesClient, SendEmailCommand },
+    });
   }
-  return sesClient;
+  return transporter;
 }
 
 export interface SendEmailParams {
@@ -42,28 +43,15 @@ export async function sendEmail({
 }: SendEmailParams): Promise<SendEmailResult> {
   const from = fromEmail || "noreply@example.com";
 
-  const command = new SendEmailCommand({
-    Source: from,
-    Destination: {
-      ToAddresses: [to],
-    },
-    Message: {
-      Subject: {
-        Charset: "UTF-8",
-        Data: subject,
-      },
-      Body: {
-        Html: {
-          Charset: "UTF-8",
-          Data: htmlBody,
-        },
-      },
-    },
-  });
-
   try {
-    const response = await getClient().send(command);
-    return { success: true, messageId: response.MessageId };
+    const response = await getTransporter().sendMail({
+      from: from,
+      to: to,
+      subject: subject,
+      html: htmlBody,
+      attachments: [],
+    });
+    return { success: true, messageId: response.messageId };
   } catch (error) {
     const errorMessage =
       error instanceof Error ? error.message : "Unknown error";
