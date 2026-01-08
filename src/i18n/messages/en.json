@@ -1,0 +1,78 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "saving": "Saving...",
+    "delete": "Delete",
+    "create": "Create",
+    "cancel": "Cancel",
+    "complete": "Complete",
+    "error": "Error",
+    "success": "Success",
+    "failed": "Failed"
+  },
+  "header": {
+    "title": "AWS SES Mail Sender",
+    "description": "Select a template, upload CSV, and send bulk emails."
+  },
+  "template": {
+    "list": "Templates",
+    "new": "New Template",
+    "delete": "Delete",
+    "create": "Create",
+    "save": "Save",
+    "saving": "Saving...",
+    "namePlaceholder": "Template name",
+    "empty": "No templates. Create a new one.",
+    "selectOrCreate": "Select or create a template on the left.",
+    "confirmDelete": "Are you sure you want to delete \"{name}\"?",
+    "lastSaved": "Last saved",
+    "variableHint": "Use variables: <%= email %>, <%= name %>, etc. Match CSV field names.",
+    "placeholder": "Enter HTML template. Use <%= variable %> syntax for variables."
+  },
+  "csv": {
+    "title": "CSV Upload",
+    "selectFile": "Select a CSV file",
+    "fileHint": "First row: header, 'email' field required",
+    "recipients": "{count} recipients",
+    "fields": "Fields",
+    "emailRequired": "CSV must have an 'email' field.",
+    "invalidEmails": "Invalid emails ({count} excluded):",
+    "unmappedVariables": "Template variables not in CSV:",
+    "moreRecipients": "+{count} more..."
+  },
+  "preview": {
+    "title": "Preview",
+    "sampleData": "Sample data",
+    "selectTemplate": "Select a template to preview."
+  },
+  "settings": {
+    "title": "Send Settings",
+    "fromEmail": "From Email",
+    "fromEmailPlaceholder": "noreply@example.com",
+    "subject": "Subject",
+    "subjectPlaceholder": "e.g., Hello, <%= name %>!",
+    "subjectHint": "Variables can be used in subject",
+    "rateLimit": "Send Rate (per second)",
+    "rateLimitHint": "Max 14/sec (Sandbox: 1/sec)",
+    "recipients": "Recipients",
+    "variables": "Variables",
+    "prepare": "Prepare to Send"
+  },
+  "send": {
+    "title": "Send Emails",
+    "backToEdit": "← Back to Edit",
+    "from": "From",
+    "recipients": "Recipients",
+    "rate": "Rate",
+    "start": "Start Sending",
+    "sending": "Sending",
+    "success": "Success",
+    "failed": "Failed",
+    "failedList": "Failed List",
+    "done": "Done",
+    "downloadReport": "Download Report",
+    "downloadFailed": "Download Failed (CSV)",
+    "more": "more"
+  }
+}

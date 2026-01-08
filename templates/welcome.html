@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>환영 이메일</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333333; background-color: #f5f5f5;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #f5f5f5;">
+    <tr>
+      <td align="center" style="padding: 20px;">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width: 600px; width: 100%;">
+          <!-- Header -->
+          <tr>
+            <td align="center" style="background-color: #4F46E5; color: #ffffff; padding: 30px; border-radius: 8px 8px 0 0;">
+              <h1 style="margin: 0; font-size: 24px; font-weight: bold; color: #ffffff;">환영합니다!</h1>
+            </td>
+          </tr>
+          <!-- Content -->
+          <tr>
+            <td style="background-color: #f9fafb; padding: 30px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 8px 8px;">
+              <p style="margin: 0 0 16px 0; font-size: 16px; color: #333333;">안녕하세요, <strong style="color: #333333;"><%= name %></strong>님!</p>
+              <p style="margin: 0 0 16px 0; font-size: 16px; color: #333333;">저희 서비스에 가입해 주셔서 감사합니다.</p>
+              <p style="margin: 0 0 24px 0; font-size: 16px; color: #333333;"><%= email %> 계정으로 다양한 기능을 이용하실 수 있습니다.</p>
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td align="center" style="background-color: #4F46E5; border-radius: 6px;">
+                    <a href="#" target="_blank" style="display: inline-block; padding: 12px 24px; font-size: 16px; font-weight: bold; color: #ffffff; text-decoration: none;">시작하기</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- Footer -->
+          <tr>
+            <td align="center" style="padding: 20px;">
+              <p style="margin: 0; font-size: 12px; color: #6b7280;">본 메일은 발신 전용입니다.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
